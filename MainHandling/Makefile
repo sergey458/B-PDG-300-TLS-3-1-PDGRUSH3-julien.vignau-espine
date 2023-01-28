@@ -7,7 +7,8 @@
 
 EXEC =			mainexec
 
-SRC		:=		main.cpp
+SRC		:=		main.cpp	\
+				mainhandling.cpp
 
 OBJ		= 		$(SRC:.cpp=.o)
 
@@ -16,7 +17,7 @@ FFLAGS	=		-std=c++20 -Wall -Wextra -Werror
 all:	$(EXEC)
 
 $(EXEC): $(OBJ)
-		g++ -o $(EXEC) $(OBJ)
+		g++ -o $(EXEC) $(OBJ) -pthread
 
 clean:
 		$(RM) *~
