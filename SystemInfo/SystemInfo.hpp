@@ -12,16 +12,19 @@
 #include <sys/sysinfo.h>
 #include <sys/utsname.h>
 #include <time.h>
+#include <string>
 
 class SystemInfo {
 public:
     struct sysinfo get_sysinfo();
     long get_num_cores();
     void get_core_stats();
-    void get_memory_stats();
-    void get_host_username();
-    void get_os_info();
-    void get_date_time();
+    long int get_memory_stats();
+    std::string get_host_name();
+    std::string get_username();
+    std::string get_system_name_info();
+    std::string get_kernel_version_info();
+    std::string get_date_time();
 };
 
 #endif

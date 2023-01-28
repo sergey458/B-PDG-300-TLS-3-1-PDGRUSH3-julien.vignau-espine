@@ -17,14 +17,20 @@ struct sysinfo SystemInfo::get_sysinfo()
     return info;
 }
 
-void SystemInfo::get_host_username()
+std::string SystemInfo::get_host_name()
 {
     char hostname[_SC_HOST_NAME_MAX];
     gethostname(hostname, _SC_HOST_NAME_MAX);
     std::cout << "Hostname: " << hostname << std::endl;
+    return hostname;
+}
+
+std::string SystemInfo::get_username()
+{
     char username[_SC_LOGIN_NAME_MAX];
     getlogin_r(username, _SC_LOGIN_NAME_MAX);
     std::cout << "Username: " << username << std::endl;
+    return username;
 }
 
 long SystemInfo::get_num_cores()
@@ -48,23 +54,33 @@ void SystemInfo::get_core_stats()
     }
 }
 
-void SystemInfo::get_os_info()
+std::string SystemInfo::get_system_name_info()
 {
-    struct utsname os_info;
-    uname(&os_info);
-    std::cout << "Operating system name: " << os_info.sysname << std::endl;
-    std::cout << "Kernel version: " << os_info.release << std::endl;
+    struct utsname sysname_info;
+    uname(&sysname_info);
+    std::cout << "Operating system name: " << sysname_info.sysname << std::endl;
+    return sysname_info.sysname;
 }
 
-void SystemInfo::get_memory_stats()
+std::string SystemInfo::get_kernel_version_info()
+{
+    struct utsname kernel_info;
+    uname(&kernel_info);
+    std::cout << "Kernel version: " << kernel_info.release << std::endl;
+    return kernel_info.release;
+}
+
+long int SystemInfo::get_memory_stats()
 {
     struct rusage memory;
     getrusage(RUSAGE_SELF, &memory);
     std::cout << "Total memory used: " << (memory.ru_maxrss) << "KB" << std::endl;
+    return memory.ru_maxrss;
 }
 
-void SystemInfo::get_date_time()
+std::string SystemInfo::get_date_time()
 {
     time_t now = time(0);
     std::cout << "Date and time: " << ctime(&now) << std::endl;
+    return ctime(&now);
 }
