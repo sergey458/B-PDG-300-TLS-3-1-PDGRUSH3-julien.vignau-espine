@@ -29,7 +29,7 @@ class Ncurses {
         std::string _cpu;
         int _core;
         std::string _core2;
-        std::string _ram;
+        long int _ram;
         std::string _network;
         long _num_cores;
 };
