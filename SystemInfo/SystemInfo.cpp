@@ -38,7 +38,23 @@ long SystemInfo::get_num_cores()
     return sysconf(_SC_NPROCESSORS_ONLN);
 }
 
-void SystemInfo::get_core_stats()
+int SystemInfo::get_core_stats()
+{
+    int i = 0;
+    std::ifstream statFile("/proc/stat");
+    std::string line;
+    long lengthCores = get_num_cores();
+
+    while(std::getline(statFile, line)) {
+        i++;
+        if (i >= lengthCores) {
+            break;
+        }
+    }
+    return i;
+}
+
+std::string SystemInfo::get_core_stats2()
 {
     int i = 0;
     std::ifstream statFile("/proc/stat");
@@ -52,6 +68,7 @@ void SystemInfo::get_core_stats()
             break;
         }
     }
+    return line;
 }
 
 std::string SystemInfo::get_system_name_info()

@@ -18,7 +18,8 @@ class SystemInfo {
 public:
     struct sysinfo get_sysinfo();
     long get_num_cores();
-    void get_core_stats();
+    int get_core_stats();
+    std::string get_core_stats2();
     long int get_memory_stats();
     std::string get_host_name();
     std::string get_username();
