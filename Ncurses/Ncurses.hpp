@@ -21,6 +21,11 @@ class Ncurses {
     private:
         std::string _name;
         std::string _username;
+        std::string _hostname;
+        std::string _time;
+        std::string _date;
+        std::string _os;
+        std::string _kernel;
 };
 
 

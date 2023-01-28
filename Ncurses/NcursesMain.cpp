@@ -12,6 +12,12 @@
 
 Ncurses::Ncurses() {
     this->_name = "Bob the builder";
+    this->_username = "Bob";
+    this->_hostname = "Bob's house";
+    this->_time = "12:00";
+    this->_date = "12/12/12";
+    this->_os = "Windows 10";
+    this->_kernel = "Windows 10";
 }
 
 Ncurses::~Ncurses() {
@@ -36,9 +42,13 @@ void Ncurses::display_window() {
 
     mvwprintw(box1, 1, 1, "Monitor Core");
     mvwprintw(box2, 1, 1, "Hostname and username");
-    mvwprintw(box2, 2, 1, this->_name.c_str());
+    mvwprintw(box2, 2, 1, this->_username.c_str());
     mvwprintw(box3, 1, 1, "Operating system name and kernel version module");
+    mvwprintw(box3, 2, 1, this->_os.c_str());
+    mvwprintw(box3, 3, 1, this->_kernel.c_str());
     mvwprintw(box4, 1, 1, "Date and time");
+    mvwprintw(box4, 2, 1, this->_date.c_str());
+    mvwprintw(box4, 3, 1, this->_time.c_str());
     wrefresh(box1);
     wrefresh(box2);
     wrefresh(box3);
