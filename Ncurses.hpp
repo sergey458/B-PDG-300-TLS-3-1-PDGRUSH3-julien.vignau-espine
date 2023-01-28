@@ -16,7 +16,7 @@ class Ncurses {
     public:
         Ncurses();
         ~Ncurses();
-        void display_window();
+        int display_window();
     protected:
     private:
         std::string _name;
@@ -26,7 +26,14 @@ class Ncurses {
         std::string _date;
         std::string _os;
         std::string _kernel;
+        std::string _cpu;
+        int _core;
+        std::string _core2;
+        long int _ram;
+        std::string _network;
+        long _num_cores;
 };
 
+int monitor();
 
 #endif /* !NCURSES_HPP_ */
