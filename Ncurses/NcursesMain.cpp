@@ -35,9 +35,10 @@ Ncurses::~Ncurses() {
 }
 
 int monitor() {
-    while(true) {
+    int value = 0;
+    while(true && value == 0) {
         Ncurses ncurses;
-        ncurses.display_window();
+        value = ncurses.display_window();
     }
     return 0;
 }
@@ -52,7 +53,7 @@ std::string int_to_string(int number) {
     return str;
 }
 
-void Ncurses::display_window() {
+int Ncurses::display_window() {
     WINDOW *box1, *box2, *box3, *box4, *box5, *box6, *box7;
     initscr();
     box1 = subwin(stdscr, LINES / 4, COLS / 4, 0, 0);
@@ -71,6 +72,8 @@ void Ncurses::display_window() {
     box(box7, ACS_VLINE, ACS_HLINE);
     start_color();
     init_pair(1, COLOR_GREEN, COLOR_BLACK);
+    init_pair(2, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(3, COLOR_RED, COLOR_BLACK);
 
     wattron(box1, COLOR_PAIR(1));
     mvwprintw(box1, 1, 1, "Monitor Core");
@@ -108,14 +111,31 @@ void Ncurses::display_window() {
     wattroff(box5, COLOR_PAIR(1));
     mvwprintw(box5, 7, 1, this->_core2.c_str());
     // mvwprintw(box5, 8, 1, int_to_string(this->_core).c_str());
-    wattron(box6, COLOR_PAIR(1));
-    mvwprintw(box6, 1, 1, "RAM");
-    wattroff(box6, COLOR_PAIR(1));
     mvwprintw(box6, 2, 1, int_to_string(this->_ram).c_str());
     wattron(box7, COLOR_PAIR(1));
     mvwprintw(box7, 1, 1, "Network");
     wattroff(box7, COLOR_PAIR(1));
     mvwprintw(box7, 2, 1, this->_network.c_str());
+
+    wattron(box6, COLOR_PAIR(1));
+    mvwprintw(box6, 1, 1, "RAM");
+    wattroff(box6, COLOR_PAIR(1));
+    for (int index = 0; index < 36 * 2; index+= 1) {
+        if (index < this->_ram / 500) {
+            wattron(box6, COLOR_PAIR(3));
+            mvwprintw(box6, 4, 1 + index, "=");
+            wattroff(box6, COLOR_PAIR(3));
+        }
+        else {
+            wattron(box6, COLOR_PAIR(1));
+            mvwprintw(box6, 4, 1 + index, "-");
+            wattroff(box6, COLOR_PAIR(1));
+        }
+
+    }
+
+
+
     wrefresh(box1);
     wrefresh(box2);
     wrefresh(box3);
@@ -132,7 +152,7 @@ void Ncurses::display_window() {
     // free(box5);
     // free(box6);
     // free(box7);
-    return;
+    return 0;
 }
 
 int main() {

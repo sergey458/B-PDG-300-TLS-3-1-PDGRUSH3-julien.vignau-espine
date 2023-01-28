@@ -16,7 +16,7 @@ class Ncurses {
     public:
         Ncurses();
         ~Ncurses();
-        void display_window();
+        int display_window();
     protected:
     private:
         std::string _name;
