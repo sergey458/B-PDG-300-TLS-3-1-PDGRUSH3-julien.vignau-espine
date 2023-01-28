@@ -19,5 +19,6 @@ int main() {
     info.get_kernel_version_info();
     info.get_memory_stats();
     info.get_date_time();
+    info.get_network();
     return 0;
 }

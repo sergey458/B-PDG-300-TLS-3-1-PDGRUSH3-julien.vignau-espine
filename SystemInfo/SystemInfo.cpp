@@ -101,3 +101,17 @@ std::string SystemInfo::get_date_time()
     std::cout << "Date and time: " << ctime(&now) << std::endl;
     return ctime(&now);
 }
+
+std::string SystemInfo::get_network()
+{
+    std::ifstream network("/proc/net/dev");
+    std::string data;
+
+    std::cout << "Network loads: " << std::endl;
+    for (int i = 0; std::getline(network, data); i++) {
+        if (data.find(":") != std::string::npos) {
+            std::cout << data << std::endl;
+        }
+    }
+    return data;
+}

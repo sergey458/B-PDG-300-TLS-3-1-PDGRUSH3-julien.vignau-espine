@@ -26,6 +26,7 @@ public:
     std::string get_system_name_info();
     std::string get_kernel_version_info();
     std::string get_date_time();
+    std::string get_network();
 };
 
 #endif
