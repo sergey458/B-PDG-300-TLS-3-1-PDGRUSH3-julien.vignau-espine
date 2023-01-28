@@ -26,6 +26,12 @@ class Ncurses {
         std::string _date;
         std::string _os;
         std::string _kernel;
+        std::string _cpu;
+        int _core;
+        std::string _core2;
+        std::string _ram;
+        std::string _network;
+        long _num_cores;
 };
 
 

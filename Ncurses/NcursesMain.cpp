@@ -9,55 +9,109 @@
 #include <ncurses.h>
 #include <cstdlib>
 #include "Ncurses.hpp"
+#include "../SystemInfo/SystemInfo.hpp"
+#include <iostream>
+#include <chrono>
+#include <thread>
 
 Ncurses::Ncurses() {
+    SystemInfo systemInfo;
+
     this->_name = "Bob the builder";
-    this->_username = "Bob";
-    this->_hostname = "Bob's house";
-    this->_time = "12:00";
-    this->_date = "12/12/12";
-    this->_os = "Windows 10";
-    this->_kernel = "Windows 10";
+    this->_username = systemInfo.get_username();
+    this->_hostname = systemInfo.get_host_name();
+    this->_date = systemInfo.get_date_time();
+    this->_os = systemInfo.get_system_name_info();
+    this->_kernel = systemInfo.get_kernel_version_info();
+    this->_cpu = "Intel i7";
+    this->_ram = systemInfo.get_memory_stats();
+    this->_network = "Ethernet";
+    this->_num_cores = systemInfo.get_num_cores();
+    this->_core2 = systemInfo.get_core_stats2();
+    this->_core = systemInfo.get_core_stats();
 }
 
 Ncurses::~Ncurses() {
 }
 
-int main() {
-    Ncurses ncurses;
-    ncurses.display_window();
+int monitor() {
+    while(true) {
+        Ncurses ncurses;
+        ncurses.display_window();
+    }
+    return 0;
+}
+
+std::string long_to_string(long number) {
+    std::string str = std::to_string(number);
+    return str;
+}
+
+std::string int_to_string(int number) {
+    std::string str = std::to_string(number);
+    return str;
 }
 
 void Ncurses::display_window() {
-    WINDOW *box1, *box2, *box3, *box4;
+    WINDOW *box1, *box2, *box3, *box4, *box5, *box6, *box7;
     initscr();
     box1 = subwin(stdscr, LINES / 4, COLS / 4, 0, 0);
     box2 = subwin(stdscr, LINES / 4, COLS / 4, LINES / 4, 0);
     box3 = subwin(stdscr, LINES / 4, COLS / 4, 0, COLS / 4);
     box4 = subwin(stdscr, LINES / 4, COLS / 4, LINES / 4, COLS / 4);
+    box5 = subwin(stdscr, LINES / 4, COLS / 2, LINES / 2, 0);
+    box6 = subwin(stdscr, LINES / 4, COLS / 2, LINES / 2, COLS / 2);
+    box7 = subwin(stdscr, LINES / 2, COLS / 2, 0, COLS / 2);
     box(box1, ACS_VLINE, ACS_HLINE);
     box(box2, ACS_VLINE, ACS_HLINE); 
     box(box3, ACS_VLINE, ACS_HLINE); 
     box(box4, ACS_VLINE, ACS_HLINE); 
-
+    box(box5, ACS_VLINE, ACS_HLINE);
+    box(box6, ACS_VLINE, ACS_HLINE);
+    box(box7, ACS_VLINE, ACS_HLINE);
     mvwprintw(box1, 1, 1, "Monitor Core");
-    mvwprintw(box2, 1, 1, "Hostname and username");
+    mvwprintw(box2, 1, 1, "Username");
     mvwprintw(box2, 2, 1, this->_username.c_str());
-    mvwprintw(box3, 1, 1, "Operating system name and kernel version module");
+    mvwprintw(box2, 4, 1, "Hostname");
+    mvwprintw(box2, 5, 1, this->_hostname.c_str());
+    mvwprintw(box3, 1, 1, "Operating system");
     mvwprintw(box3, 2, 1, this->_os.c_str());
-    mvwprintw(box3, 3, 1, this->_kernel.c_str());
+    mvwprintw(box3, 4, 1, "Kernel version");
+    mvwprintw(box3, 5, 1, this->_kernel.c_str());
     mvwprintw(box4, 1, 1, "Date and time");
     mvwprintw(box4, 2, 1, this->_date.c_str());
     mvwprintw(box4, 3, 1, this->_time.c_str());
+    mvwprintw(box5, 1, 1, "CPU");
+    mvwprintw(box5, 3, 1, "Number of cores");
+    mvwprintw(box5, 4, 1, long_to_string(this->_num_cores).c_str());
+    mvwprintw(box5, 6, 1, "Core stats");
+    mvwprintw(box5, 7, 1, this->_core2.c_str());
+    // mvwprintw(box5, 8, 1, int_to_string(this->_core).c_str());
+    mvwprintw(box6, 1, 1, "RAM");
+    mvwprintw(box6, 2, 1, (this->_ram).c_str());
+    mvwprintw(box7, 1, 1, "Network");
+    mvwprintw(box7, 2, 1, this->_network.c_str());
     wrefresh(box1);
     wrefresh(box2);
     wrefresh(box3);
     wrefresh(box4);
-    getch();
+    wrefresh(box5);
+    wrefresh(box6);
+    wrefresh(box7);
+    std::this_thread::sleep_for (std::chrono::milliseconds(500));
     endwin();
-    free(box1);
-    free(box2);
-    free(box3);
-    free(box4);
+    // free(box1);
+    // free(box2);
+    // free(box3);
+    // free(box4);
+    // free(box5);
+    // free(box6);
+    // free(box7);
     return;
+}
+
+int main() {
+    std::cout << "Hello, World!" << std::endl;
+    monitor();
+    return 0;
 }
