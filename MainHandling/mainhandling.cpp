@@ -6,6 +6,8 @@
 */
 
 #include "mainhandling.hpp"
+#include <string>
+#include <iostream>
 
 ProgramMode Handler::get_ProgramMode(void)
 {
@@ -54,8 +56,17 @@ int Handler::get_Next_Action(void)
     return this->_mode;
 }
 
+
+#include <unistd.h>
+int usefull_crap_temp(void)
+{
+    sleep(2);
+    return 1;
+}
+
 int useless_crap_temp(void)
 {
+    sleep(10);
     return 1;
 }
 
@@ -70,6 +81,7 @@ int length(char *str)
 
 Handler::Handler()
 {
+    this->set_ProgramMode(Terminal);
     this->_error = 0;
     this->ptr[0] = &useless_crap_temp;
     this->ptr[1] = &useless_crap_temp;

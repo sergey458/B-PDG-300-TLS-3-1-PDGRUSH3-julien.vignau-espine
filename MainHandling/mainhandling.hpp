@@ -42,6 +42,7 @@ private:
 int help(void);
 int length(char *);
 int useless_crap_temp(void);
+int usefull_crap_temp(void);
 
 #endif
 
