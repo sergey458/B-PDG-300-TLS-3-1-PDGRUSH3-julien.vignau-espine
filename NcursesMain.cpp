@@ -9,7 +9,7 @@
 #include <ncurses.h>
 #include <cstdlib>
 #include "Ncurses.hpp"
-#include "../SystemInfo/SystemInfo.hpp"
+#include "SystemInfo.hpp"
 #include <iostream>
 #include <chrono>
 #include <thread>
@@ -152,11 +152,5 @@ int Ncurses::display_window() {
     // free(box5);
     // free(box6);
     // free(box7);
-    return 0;
-}
-
-int main() {
-    std::cout << "Hello, World!" << std::endl;
-    monitor();
     return 0;
 }

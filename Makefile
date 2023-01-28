@@ -5,9 +5,10 @@
 ## Makefile
 ##
 
-EXEC =			Z
 
-SRC		:=		Z.cpp
+EXEC =			MyGKrellm
+
+SRC		:=		$(wildcard *.cpp)
 
 OBJ		= 		$(SRC:.cpp=.o)
 
@@ -16,7 +17,7 @@ FFLAGS	=		-std=c++20 -Wall -Wextra -Werror
 all:	$(EXEC)
 
 $(EXEC): $(OBJ)
-		g++ -o $(EXEC) $(OBJ)
+		g++ -o $(EXEC) $(OBJ) -lncurses -pthread
 
 clean:
 		$(RM) *~
@@ -27,3 +28,4 @@ fclean: clean
 		$(RM) $(EXEC)
 
 re: fclean all
+

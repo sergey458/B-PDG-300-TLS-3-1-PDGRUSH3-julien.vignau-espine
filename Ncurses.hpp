@@ -34,5 +34,6 @@ class Ncurses {
         long _num_cores;
 };
 
+int monitor();
 
 #endif /* !NCURSES_HPP_ */
