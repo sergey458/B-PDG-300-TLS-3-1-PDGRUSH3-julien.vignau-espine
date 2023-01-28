@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2023
+** main.cpp
+** File description:
+** none
+*/
+
+#include "SystemInfo.hpp"
+
+int main() {
+    SystemInfo info;
+    info.get_sysinfo();
+    info.get_num_cores();
+    info.get_core_stats();
+    info.get_host_username();
+    info.get_os_info();
+    info.get_memory_stats();
+    info.get_date_time();
+    return 0;
+}
