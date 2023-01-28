@@ -25,7 +25,7 @@ Ncurses::Ncurses() {
     this->_kernel = systemInfo.get_kernel_version_info();
     this->_cpu = "Intel i7";
     this->_ram = systemInfo.get_memory_stats();
-    this->_network = "Ethernet";
+    this->_network = systemInfo.get_network();
     this->_num_cores = systemInfo.get_num_cores();
     this->_core2 = systemInfo.get_core_stats2();
     this->_core = systemInfo.get_core_stats();
