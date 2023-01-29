@@ -17,3 +17,5 @@ class Graph {
         int _x;
         void DoModules(int nbMod);
 };
+
+int launch_graph(void);

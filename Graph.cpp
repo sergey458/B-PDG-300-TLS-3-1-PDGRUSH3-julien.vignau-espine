@@ -95,3 +95,9 @@ void Graph::DoModules(int nbMod)
             vcMod.push_back(Module(x3, 200.0, 0.25, i));
     }
 }
+
+int launch_graph(void)
+{
+    Graph G;
+    return 0;
+}

@@ -17,7 +17,7 @@ FFLAGS	=		-std=c++20 -Wall -Wextra -Werror
 all:	$(EXEC)
 
 $(EXEC): $(OBJ)
-		g++ -o $(EXEC) $(OBJ) -lncurses -pthread
+		g++ -o $(EXEC) $(OBJ) -lncurses -pthread -lsfml-graphics -lsfml-window -lsfml-system
 
 clean:
 		$(RM) *~
