@@ -9,7 +9,7 @@
 Module::Module(float x, float y, float scale, int id)
 {
     _id = id;
-    t.loadFromFile("MOD_BLUE.jpg");
+    t.loadFromFile("Sfml/MOD_BLUE.jpg");
     s.setTexture(t);
     s.setScale(scale, scale);
     s.setPosition(x, y);

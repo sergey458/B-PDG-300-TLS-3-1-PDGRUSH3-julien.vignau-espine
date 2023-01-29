@@ -13,11 +13,11 @@ Graph::Graph()
     sf::RenderWindow Gra(sf::VideoMode(1280, 720), "GKrellM Graphic Form");
     
     sf::Texture t0;
-    t0.loadFromFile("BG_PASTEL.png");
+    t0.loadFromFile("Sfml/BG_PASTEL.png");
     sf::Sprite s0(t0);
 
     sf::Texture t1;
-    t1.loadFromFile("MOD_BLUE.jpg");
+    t1.loadFromFile("Sfml/MOD_BLUE.jpg");
     sf::Sprite s1(t1);
     s1.setScale(0.25f, 0.25f);
     s1.setPosition(20.f, 20.f);
